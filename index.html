@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Structure Plan – Psychological Health &amp; Safety at Work – for managers</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* stronger, cleaner palette */
+    --blue-strong:   #1f5aa6;
+    --blue-soft:     #edf4ff;
+    --blue-line:     #bdd0ee;
+
+    --orange-strong: #c96421;
+    --orange-soft:   #fff1e7;
+    --orange-line:   #efc8ab;
+
+    --shared-strong: #5f7187;
+    --shared-soft:   #f1f4f7;
+    --shared-line:   #ccd6df;
+
+    --time-strong:   #4f5b66;
+    --time-soft:     #f2f4f6;
+    --time-line:     #d7dde3;
+
+    --title-red:     #c94f6d;
+
+    --text:          #1f2937;
+    --muted:         #667085;
+    --line:          #dde4ee;
+    --bg:            #f7f8fa;
+    --white:         #ffffff;
+  }
+
+  body {
+    font-family: 'Public Sans', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 24px 72px;
+    color: var(--text);
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+    animation: fadeDown .7s ease both;
+  }
+
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--blue-strong);
+    margin-bottom: 12px;
+  }
+
+  .header h1 {
+    font-size: clamp(24px, 4.5vw, 40px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    max-width: 780px;
+  }
+
+  .header h1 .title-blue {
+    color: var(--blue-strong);
+  }
+
+  .header h1 .title-red {
+    color: var(--title-red);
+  }
+
+  .header-sub {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 860px;
+  }
+
+  .timeline {
+    position: relative;
+    width: 100%;
+    max-width: 1040px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--blue-strong) 0%, var(--orange-strong) 72%, var(--shared-strong) 100%);
+    z-index: 0;
+  }
+
+  .step {
+    position: relative;
+    width: 100%;
+    margin-bottom: 26px;
+    z-index: 1;
+    animation: fadeIn .6s ease both;
+  }
+
+  .step-main {
+    position: relative;
+    width: 360px;
+    margin-left: 56px;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 18px 20px 16px;
+    box-shadow: 0 4px 20px rgba(31,41,55,.08);
+    transition: box-shadow .25s ease, transform .25s ease;
+    z-index: 2;
+  }
+
+  .step-main:hover {
+    box-shadow: 0 8px 32px rgba(31,41,55,.14);
+    transform: translateY(-1px);
+  }
+
+  .step::after {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--blue-strong);
+    z-index: 3;
+  }
+
+  .step::before {
+    content: '';
+    position: absolute;
+    top: 34px;
+    left: 14px;
+    width: 30px;
+    height: 2px;
+    background: var(--line);
+    z-index: 1;
+  }
+
+  .step.safety .step-main { border-top: 4px solid var(--blue-strong); }
+  .step.safety::after     { border-color: var(--blue-strong); }
+
+  .step.hazard .step-main { border-top: 4px solid var(--orange-strong); }
+  .step.hazard::after     { border-color: var(--orange-strong); }
+
+  .step.shared .step-main { border-top: 4px solid var(--shared-strong); }
+  .step.shared::after     { border-color: var(--shared-strong); }
+
+  .step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .step-header-left {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .step-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  .step-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue-strong);
+    line-height: 1.35;
+  }
+
+  .step.hazard .step-title { color: var(--orange-strong); }
+  .step.shared .step-title { color: var(--shared-strong); }
+
+  .expand-btn {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    background: #f5f7fa;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1;
+    transition: all .28s cubic-bezier(.2,.8,.2,1);
+    user-select: none;
+    margin-top: 2px;
+  }
+
+  .expand-btn:hover {
+    border-color: var(--blue-strong);
+    color: var(--blue-strong);
+    background: var(--blue-soft);
+    transform: scale(1.08);
+  }
+
+  .step.hazard .expand-btn:hover {
+    border-color: var(--orange-strong);
+    color: var(--orange-strong);
+    background: var(--orange-soft);
+  }
+
+  .step.shared .expand-btn:hover {
+    border-color: var(--shared-strong);
+    color: var(--shared-strong);
+    background: var(--shared-soft);
+  }
+
+  .step.expanded .expand-btn {
+    border-color: var(--blue-strong);
+    background: var(--blue-strong);
+    color: var(--white);
+    transform: rotate(45deg);
+  }
+
+  .step.hazard.expanded .expand-btn {
+    border-color: var(--orange-strong);
+    background: var(--orange-strong);
+  }
+
+  .step.shared.expanded .expand-btn {
+    border-color: var(--shared-strong);
+    background: var(--shared-strong);
+  }
+
+  .step-desc {
+    font-size: 12.5px;
+    color: #475467;
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  .topic-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .topic-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--blue-line);
+    background: var(--blue-soft);
+    color: var(--blue-strong);
+    white-space: nowrap;
+  }
+
+  .topic-tag.hazard-tag {
+    background: var(--orange-soft);
+    color: var(--orange-strong);
+    border-color: var(--orange-line);
+  }
+
+  .expand-panel {
+    position: absolute;
+    top: 0;
+    left: 450px;
+    width: 460px;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 10px 36px rgba(31,41,55,.10);
+    border: 1px solid #e7edf3;
+    opacity: 0;
+    transform: translateX(-16px);
+    pointer-events: none;
+    transition:
+      opacity .28s ease,
+      transform .36s cubic-bezier(.2,.8,.2,1);
+    z-index: 4;
+  }
+
+  .step.expanded .expand-panel {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .expand-panel::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 30px;
+    width: 20px;
+    height: 2px;
+    background: var(--line);
+  }
+
+  .expand-inner {
+    padding: 18px 18px 16px;
+  }
+
+  .detail-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .detail-text {
+    font-size: 12.5px;
+    color: #344054;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .pill {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--blue-soft);
+    color: var(--blue-strong);
+    border: 1px solid var(--blue-line);
+  }
+
+  .pill.hazard-pill {
+    background: var(--orange-soft);
+    color: var(--orange-strong);
+    border-color: var(--orange-line);
+  }
+
+  .pill.shared-pill {
+    background: var(--shared-soft);
+    color: var(--shared-strong);
+    border-color: var(--shared-line);
+  }
+
+  .sub-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .sub-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 12px;
+    color: #344054;
+    background: #f8fafc;
+    border-radius: 9px;
+    padding: 8px 11px;
+    line-height: 1.5;
+  }
+
+  .sub-list li .icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--orange-strong);
+    margin-top: 1px;
+  }
+
+  .sub-list li .icon.safety-ic { background: var(--blue-strong); }
+  .sub-list li .icon.shared-ic { background: var(--shared-strong); }
+
+  .sub-list li strong {
+    display: block;
+    font-size: 12px;
+    color: var(--blue-strong);
+    margin-bottom: 2px;
+  }
+
+  .step.hazard .sub-list li strong { color: var(--orange-strong); }
+  .step.shared .sub-list li strong { color: var(--shared-strong); }
+
+  /* consistent neutral estimated time button */
+  .outcome-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: var(--time-soft);
+    color: var(--time-strong);
+    border: 1px solid var(--time-line);
+    margin-top: 4px;
+  }
+
+  .end-badge {
+    width: 100%;
+    max-width: 1040px;
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    animation: fadeIn 1s ease .4s both;
+  }
+
+  .end-badge .line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .end-badge .label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .step:nth-child(1) { animation-delay: .1s; }
+  .step:nth-child(2) { animation-delay: .2s; }
+  .step:nth-child(3) { animation-delay: .3s; }
+  .step:nth-child(4) { animation-delay: .4s; }
+  .step:nth-child(5) { animation-delay: .5s; }
+  .step:nth-child(6) { animation-delay: .6s; }
+  .step:nth-child(7) { animation-delay: .7s; }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 980px) {
+    body {
+      padding: 32px 16px 48px;
+    }
+
+    .timeline {
+      max-width: 860px;
+    }
+
+    .timeline::before {
+      left: 16px;
+    }
+
+    .step {
+      margin-bottom: 24px;
+    }
+
+    .step-main {
+      width: calc(100% - 44px);
+      margin-left: 44px;
+      padding: 18px 18px 16px;
+    }
+
+    .step::after {
+      left: 0;
+      top: 26px;
+    }
+
+    .step::before {
+      left: 14px;
+      top: 32px;
+      width: 18px;
+    }
+
+    .expand-panel {
+      position: relative;
+      top: auto;
+      left: auto;
+      width: calc(100% - 44px);
+      margin-left: 44px;
+      margin-top: 12px;
+      border: 1px solid #e7edf3;
+      box-shadow: 0 8px 28px rgba(31,41,55,.08);
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition:
+        max-height .42s cubic-bezier(.2,.8,.2,1),
+        opacity .28s ease,
+        transform .32s ease;
+    }
+
+    .step.expanded .expand-panel {
+      opacity: 1;
+      max-height: 1000px;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .expand-panel::before {
+      display: none;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .header-sub {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .step-main {
+      width: calc(100% - 38px);
+      margin-left: 38px;
+      padding: 16px 16px 14px;
+    }
+
+    .expand-panel {
+      width: calc(100% - 38px);
+      margin-left: 38px;
+    }
+
+    .timeline::before {
+      left: 14px;
+    }
+
+    .step::before {
+      left: 14px;
+      width: 12px;
+    }
+
+    .step-title {
+      font-size: 14px;
+    }
+
+    .topic-tags {
+      gap: 5px;
+    }
+
+    .topic-tag {
+      font-size: 9px;
+      padding: 4px 8px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Content Structure Plan</div>
+  <h1>
+    Module title:
+    <span class="title-blue">Psychological Health &amp; Safety at Work</span>
+    <span class="title-red">– for managers</span>
+  </h1>
+  <div class="header-sub">
+    Self-paced online learning modules developed in LearnBase (HTML) - Duration: 27 minutes<br>
+    Select <strong>+</strong> to explore each topic.
+  </div>
+</div>
+
+<div class="timeline">
+
+  <!-- Topic 1 -->
+  <div class="step shared" id="step1">
+    <div class="step-main">
+      <div class="step-header">
+        <div class="step-header-left">
+          <div class="step-num">Topic 1</div>
+          <div class="step-title">Welcome &amp; Introduction</div>
+        </div>
+        <button class="expand-btn" onclick="toggleStep('step1', this)" aria-label="Expand topic 1" aria-expanded="false">+</button>
+      </div>
+      <div class="step-desc">Course overview, learning objectives, and context-setting for managers.</div>
+      <div class="topic-tags">
+        <span class="topic-tag">Psychological safety</span>
+        <span class="topic-tag hazard-tag">Managing psychosocial hazards</span>
+      </div>
+    </div>
+
+    <div class="expand-panel">
+      <div class="expand-inner">
+        <div class="detail-label">Overview</div>
+        <div class="detail-text">This topic covers the module overview, who the module is for, intended learning, indicative duration, completion guidance, a disclaimer that the material is not legal advice, and a notice that some content may have an emotional impact.</div>
+        <div class="pill-row">
+          <span class="pill shared-pill">Text</span>
+          <span class="pill shared-pill">Image</span>
+          <span class="pill shared-pill">Accordion</span>
+          <span class="pill shared-pill">Note</span>
+        </div>
+        <div class="outcome-tag">⏱ Estimated time: 0.5 minutes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 2 -->
+  <div class="step shared" id="step2">
+    <div class="step-main">
+      <div class="step-header">
+        <div class="step-header-left">
+          <div class="step-num">Topic 2</div>
+          <div class="step-title">Lead for a psychologically healthy and safe workplace</div>
+        </div>
+        <button class="expand-btn" onclick="toggleStep('step2', this)" aria-label="Expand topic 2" aria-expanded="false">+</button>
+      </div>
+      <div class="step-desc">Two key components of psychological health and safety.</div>
+      <div class="topic-tags">
+        <span class="topic-tag">Psychological safety</span>
+        <span class="topic-tag hazard-tag">Managing psychosocial hazards</span>
+      </div>
+    </div>
+
+    <div class="expand-panel">
+      <div class="expand-inner">
+        <div class="detail-label">Topic overview</div>
+        <div class="detail-text">This topic covers the two core components of psychological health and safety at work, why they matter, the manager’s role in leading them, and the outcomes associated with effective practice.</div>
+        <div class="pill-row">
+          <span class="pill shared-pill">Interactive visual narration</span>
+          <span class="pill shared-pill">Parallax scrolling</span>
+        </div>
+        <div class="outcome-tag">⏱ Estimated time: 5 minutes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 3 -->
+  <div class="step safety" id="step3">
+    <div class="step-main">
+      <div class="step-header">
+        <div class="step-header-left">
+          <div class="step-num">Topic 3</div>
+          <div class="step-title">How to foster a psychologically safe workplace</div>
+        </div>
+        <button class="expand-btn" onclick="toggleStep('step3', this)" aria-label="Expand topic 3" aria-expanded="false">+</button>
+      </div>
+      <div class="step-desc">A practical, manager-focused action list for embedding psychological safety into everyday leadership.</div>
+      <div class="topic-tags">
+        <span class="topic-tag">Psychological safety</span>
+      </div>
+    </div>
+
+    <div class="expand-panel">
+      <div class="expand-inner">
+        <div class="detail-label">Topic overview</div>
+        <div class="detail-text">This topic covers practical approaches to fostering psychological safety through preparation, implementation, and ongoing maintenance in day-to-day leadership practice.</div>
+        <div class="pill-row">
+          <span class="pill">Text</span>
+          <span class="pill">Image</span>
+          <span class="pill">Accordion</span>
+          <span class="pill">Flip cards</span>
+          <span class="pill">Quick check</span>
+        </div>
+        <div class="outcome-tag">⏱ Estimated time: 3.5 minutes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 4 -->
+  <div class="step hazard" id="step4">
+    <div class="step-main">
+      <div class="step-header">
+        <div class="step-header-left">
+          <div class="step-num">Topic 4</div>
+          <div class="step-title">How to manage psychosocial hazards to prevent harm</div>
+        </div>
+        <button class="expand-btn" onclick="toggleStep('step4', this)" aria-label="Expand topic 4" aria-expanded="false">+</button>
+      </div>
+      <div class="step-desc">Managing psychosocial hazards using a structured three-step risk management approach.</div>
+      <div class="topic-tags">
+        <span class="topic-tag hazard-tag">Managing psychosocial hazards</span>
+      </div>
+    </div>
+
+    <div class="expand-panel">
+      <div class="expand-inner">
+        <div class="detail-label">Sub-topics</div>
+        <ul class="sub-list">
+          <li><span class="icon">4.1</span><div><strong>Risk management process</strong>Understand the process for managing psychosocial risk in the workplace.</div></li>
+          <li><span class="icon">4.2</span><div><strong>Identify and assess psychosocial hazards</strong>Recognise hazards and assess their potential to cause harm.</div></li>
+          <li><span class="icon">4.3</span><div><strong>Implement and review control measures</strong>Put controls in place and review how well they are working.</div></li>
+        </ul>
+        <div class="pill-row" style="margin-top:12px">
+          <span class="pill hazard-pill">Text</span>
+          <span class="pill hazard-pill">Carousel</span>
+          <span class="pill hazard-pill">Accordion</span>
+          <span class="pill hazard-pill">Flip cards</span>
+          <span class="pill hazard-pill">Image</span>
+          <span class="pill hazard-pill">Scenario (MCQ)</span>
+        </div>
+        <div class="outcome-tag">⏱ Estimated time: 11 minutes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 5 -->
+  <div class="step hazard" id="step5">
+    <div class="step-main">
+      <div class="step-header">
+        <div class="step-header-left">
+          <div class="step-num">Topic 5</div>
+          <div class="step-title">How to respond to an incident</div>
+        </div>
+        <button class="expand-btn" onclick="toggleStep('step5', this)" aria-label="Expand topic 5" aria-expanded="false">+</button>
+      </div>
+      <div class="step-desc">Guidance for managers on responding promptly, sensitively, and effectively in compliance with legal responsibilities when a workplace incident occurs.</div>
+      <div class="topic-tags">
+        <span class="topic-tag hazard-tag">Managing psychosocial hazards</span>
+      </div>
+    </div>
+
+    <div class="expand-panel">
+      <div class="expand-inner">
+        <div class="detail-label">Topic overview</div>
+        <div class="detail-text">This topic covers the nature and impact of workplace incidents, together with the key considerations in responding promptly, sensitively, and in line with legal responsibilities.</div>
+        <div class="pill-row">
+          <span class="pill hazard-pill">Text</span>
+          <span class="pill hazard-pill">Hotspot</span>
+          <span class="pill hazard-pill">Flip cards</span>
+          <span class="pill hazard-pill">Accordion</span>
+          <span class="pill hazard-pill">Image</span>
+        </div>
+        <div class="outcome-tag">⏱ Estimated time: 5 minutes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 6 -->
+  <div class="step shared" id="step6">
+    <div class="step-main">
+      <div class="step-header">
+        <div class="step-header-left">
+          <div class="step-num">Topic 6</div>
+          <div class="step-title">Key Messages &amp; Takeaways</div>
+        </div>
+        <button class="expand-btn" onclick="toggleStep('step6', this)" aria-label="Expand topic 6" aria-expanded="false">+</button>
+      </div>
+      <div class="step-desc">A summary of the most important learnings, consolidated into clear, memorable manager commitments.</div>
+      <div class="topic-tags">
+        <span class="topic-tag">Psychological safety</span>
+        <span class="topic-tag hazard-tag">Managing psychosocial hazards</span>
+      </div>
+    </div>
+
+    <div class="expand-panel">
+      <div class="expand-inner">
+        <div class="detail-label">Key messages</div>
+        <div class="detail-text">This topic summarises the key messages from the module and highlights resources and guides that support ongoing skill development for improved outcomes.</div>
+        <div class="pill-row">
+          <span class="pill shared-pill">Text</span>
+          <span class="pill shared-pill">Accordion</span>
+          <span class="pill shared-pill">Downloadable PDF</span>
+        </div>
+        <div class="outcome-tag">⏱ Estimated time: 2 minutes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 7 -->
+  <div class="step shared" id="step7">
+    <div class="step-main">
+      <div class="step-header">
+        <div class="step-header-left">
+          <div class="step-num">Topic 7</div>
+          <div class="step-title">Resources</div>
+        </div>
+      </div>
+      <div class="step-desc">Further reading, and supporting resources for ongoing learning beyond the course.</div>
+      <div class="topic-tags">
+        <span class="topic-tag">Psychological safety</span>
+        <span class="topic-tag hazard-tag">Managing psychosocial hazards</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="end-badge">
+  <div class="line"></div>
+  <div class="label">End of learning journey</div>
+  <div class="line"></div>
+</div>
+
+<script>
+  const steps = document.querySelectorAll('.step');
+  const mobileQuery = window.matchMedia('(max-width: 980px)');
+
+  function closeStep(step) {
+    const panel = step.querySelector('.expand-panel');
+    const btn = step.querySelector('.expand-btn');
+    if (!panel || !btn) return;
+
+    if (mobileQuery.matches) {
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+      panel.offsetHeight;
+      step.classList.remove('expanded');
+      btn.setAttribute('aria-expanded', 'false');
+      panel.style.maxHeight = '0px';
+    } else {
+      step.classList.remove('expanded');
+      btn.setAttribute('aria-expanded', 'false');
+      panel.style.maxHeight = '';
+    }
+  }
+
+  function openStep(step, btn) {
+    const panel = step.querySelector('.expand-panel');
+    if (!panel || !btn) return;
+
+    step.classList.add('expanded');
+    btn.setAttribute('aria-expanded', 'true');
+
+    if (mobileQuery.matches) {
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+
+      panel.addEventListener('transitionend', function handler(e) {
+        if (e.propertyName === 'max-height' && step.classList.contains('expanded')) {
+          panel.style.maxHeight = '1000px';
+        }
+        panel.removeEventListener('transitionend', handler);
+      });
+    } else {
+      panel.style.maxHeight = '';
+    }
+  }
+
+  function toggleStep(id, btn) {
+    const currentStep = document.getElementById(id);
+    const isOpen = currentStep.classList.contains('expanded');
+
+    steps.forEach(step => {
+      if (step !== currentStep && step.classList.contains('expanded')) {
+        closeStep(step);
+      }
+    });
+
+    if (isOpen) {
+      closeStep(currentStep);
+    } else {
+      openStep(currentStep, btn);
+    }
+  }
+
+  function resetPanelsOnResize() {
+    steps.forEach(step => {
+      const panel = step.querySelector('.expand-panel');
+      if (!panel) return;
+
+      if (!step.classList.contains('expanded')) {
+        panel.style.maxHeight = '';
+      } else if (mobileQuery.matches) {
+        panel.style.maxHeight = '1000px';
+      } else {
+        panel.style.maxHeight = '';
+      }
+    });
+  }
+
+  window.addEventListener('resize', resetPanelsOnResize);
+</script>
+</body>
+</html>
